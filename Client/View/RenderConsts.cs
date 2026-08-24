@@ -10,7 +10,7 @@ public static class RenderConsts
     public static readonly (int, int) EquipmentTableStart = (43, 5);
     public static readonly (int, int) HandsTableStart = (43 + Tab, 6);
     public static readonly (int, int) Info = (43, 20);
-    public static readonly (int, int) DefaultCursorPosition = (0, 26);
+    public static readonly (int, int) DefaultCursorPosition = (0, 28);
     public static readonly (int, int) Instruction = (0, 21);
     public static readonly (int, int) EnemyStatsStart = (43, 16);
 }

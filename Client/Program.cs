@@ -27,7 +27,7 @@ namespace ConsoleApp1.Client
             Console.Title = "Dungeon Conquerer Client";
             Console.WriteLine("--- Łączenie z serwerem ---");
             Console.OutputEncoding = System.Text.Encoding.UTF8;
-            
+            Console.CursorVisible = false;
             try
             {
                 using var client = new TcpClient();
