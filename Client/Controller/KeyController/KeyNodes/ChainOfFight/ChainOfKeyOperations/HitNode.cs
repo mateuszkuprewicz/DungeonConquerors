@@ -21,7 +21,6 @@ public class HitNode : AbstractKeyNode
     {
         if (keyInfo == KeyConsts.Hit.key)
         {
-            string type = ClientRequestsTypes.ClientHit;
             ClientHit clientHit = new ClientHit();
 
             lock (Render.ConsoleLock)
@@ -41,7 +40,7 @@ public class HitNode : AbstractKeyNode
                 
                 var attackType = Console.ReadKey(true);
 
-                HitType? temp_type = attackType.Key switch
+                HitType? tempType = attackType.Key switch
                 {
                     ConsoleKey.D1 => HitType.HeavyAttack,
                     ConsoleKey.D2 => HitType.SneakyAttack,
@@ -49,9 +48,9 @@ public class HitNode : AbstractKeyNode
                     _ => null
                 };
 
-                if (temp_type != null)
+                if (tempType != null)
                 {
-                    clientHit.Type = temp_type.Value;
+                    clientHit.Type = tempType.Value;
                     break;
                 }
             }

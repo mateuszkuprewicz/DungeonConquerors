@@ -32,6 +32,7 @@ public class NetworkReader
         {
             Console.Clear();
             Console.WriteLine("Unfortunetely somehow the whole world just exploded...");
+            Console.WriteLine(e.Message);
             Task temp = Task.Run(() => Thread.Sleep(500));
             temp.Wait();
             Environment.Exit(67);

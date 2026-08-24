@@ -1,7 +1,13 @@
 ﻿This document provides a comprehensive overview of the system architecture, design patterns, and network communication flow for the multiplayer console game project I made during OOP and Design Patterns college course.
 
+Overview & Game Rules  
+The game is a turn-based multiplayer console RPG designed for up to 9 players exploring the dungeon simultaneously.  
+Enemies (AI) are represented on the map with the letter E.  
+Online Players are dynamically assigned and marked on the map using numbers 1 through 9 based on their player slot.  
+The rest of the instructions will appear on the screen while playing.
 
-The project requires .NET 10 SDK installed. To start the program:  
+
+The program runs on Windows and requires .NET 10 SDK installed. To start the program:  
 git clone https://github.com/mateuszkuprewicz/DungeonConquerors  
 cd DungeonConquerors  
 dotnet run  

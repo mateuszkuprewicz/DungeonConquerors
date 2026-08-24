@@ -31,7 +31,7 @@ public class RenderDispatcher
         _clientViews.Remove(id);
     }
 
-    public async Task Dispatch()
+    public void Dispatch()
     {
         Console.WriteLine("[ViewDispatcher] Wątek wysyłający uruchomiony...");
         

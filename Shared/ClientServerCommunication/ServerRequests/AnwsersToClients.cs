@@ -26,5 +26,5 @@ public class NewPlayer
 
 public class LogMessege
 {
-    public string Text { get; set; }
+    public string? Text { get; set; }
 }

@@ -6,7 +6,6 @@ using ConsoleApp1.DTO.ClientRequests;
 using ConsoleApp1.View;
 
 namespace ConsoleApp1.ChainOfKeyOperations;
-using ConsoleApp1.Logger;
 
 public class MoveNode : AbstractKeyNode
 {
@@ -19,7 +18,6 @@ public class MoveNode : AbstractKeyNode
         if (keyInfo == KeyConsts.MoveUp.key || keyInfo == KeyConsts.MoveDown.key || keyInfo == KeyConsts.MoveLeft.key ||
             keyInfo == KeyConsts.MoveRight.key)
         {
-            string type = ClientRequestsTypes.ClientMove;
             ClientMove move = new ClientMove();
             
             if(_state.Map == null) return;
@@ -45,7 +43,7 @@ public class MoveNode : AbstractKeyNode
         }
         else
         {
-            NextKeyNode.HandleKey(keyInfo);
+            await NextKeyNode.HandleKey(keyInfo);
         }
     }
 }

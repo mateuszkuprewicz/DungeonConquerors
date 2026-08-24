@@ -5,12 +5,12 @@ namespace ConsoleApp1.Shared.ShallowModel;
 public class ShallowMap
 {
     public int PlayerId { get; set; }
-    public TyleType[][] TyleTypes { get; init; }
-    public ShallowItem?[][] Map {get; set;}
-    public ShallowEnemy?[][] Enemies {get; set;}
-    public List<ShallowHero> Heroes {get; set;}
-    
-    
+    public TyleType[][] TyleTypes { get; init; } = null!;
+    public ShallowItem?[][] Map {get; set;} = null!;
+    public ShallowEnemy?[][] Enemies {get; set;} = null!;
+    public List<ShallowHero> Heroes {get; set;} = null!;
+
+
     public ShallowMap(ShallowItem?[][] map, TyleType[][] types, ShallowEnemy?[][] enemies, List<ShallowHero> heroes)
     {
         Map = map;

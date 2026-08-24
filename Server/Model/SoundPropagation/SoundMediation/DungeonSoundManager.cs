@@ -1,10 +1,13 @@
-﻿namespace ConsoleApp1.SoundPropagation.SoundMediation;
+﻿using ConsoleApp1.SoundPropagation;
+using ConsoleApp1.SoundPropagation.SoundMediation;
+
+namespace ConsoleApp1.Server.Model.SoundPropagation.SoundMediation;
 
 public class DungeonSoundManager : ISoundPublisher, ISoundSubscribtion
 {
-    private HashSet<ISoundHearer> _hearers = new HashSet<ISoundHearer>();
-    private GameMap _map;
-    public event Action<string> OnSoundLogGenerated;
+    private readonly HashSet<ISoundHearer> _hearers = new();
+    private readonly GameMap _map;
+    public event Action<string>? OnSoundLogGenerated;
     
     public DungeonSoundManager(GameMap map)
     {
@@ -20,7 +23,7 @@ public class DungeonSoundManager : ISoundPublisher, ISoundSubscribtion
         var sound = new NoiseEvent(source, range, _map);
         foreach (var e in _hearers)
         {
-            string logMessage = e.Hear(sound);
+            string? logMessage = e.Hear(sound);
             if (logMessage != null)
             {
                 OnSoundLogGenerated?.Invoke(logMessage);

@@ -94,7 +94,7 @@ public class Render
         {
             Console.SetCursorPosition(x, y);
 
-            if (_state.Hero != null && _state.Hero.Pos.X == x && _state.Hero.Pos.Y == y)
+            if (_state != null && _state.Hero != null && _state.Hero.Pos.X == x && _state.Hero.Pos.Y == y)
             {
                 Console.Write(_state.Hero.Name);
             }
@@ -199,6 +199,12 @@ public class Render
             
             Console.SetCursorPosition(RenderConsts.Instruction.Item1, RenderConsts.Instruction.Item2 + 2);
             Console.Write($"{KeyConsts.EquipWeapon.letter} - equip weapon, {KeyConsts.UnequipWeapon.letter} - unequip weapon.");
+            
+            Console.SetCursorPosition(RenderConsts.Instruction.Item1, RenderConsts.Instruction.Item2 + 3);
+            Console.Write($"{KeyConsts.ScrollDown.letter} {KeyConsts.ScrollUp.letter} - scrolling through equipment");
+            
+            Console.SetCursorPosition(RenderConsts.Instruction.Item1, RenderConsts.Instruction.Item2 + 4);
+            Console.Write($"Use {KeyConsts.LogView.letter} to change log view");
 
             Console.SetCursorPosition(RenderConsts.DefaultCursorPosition.Item1, RenderConsts.DefaultCursorPosition.Item2);
         }
@@ -362,7 +368,7 @@ public class Render
         lock(ConsoleLock)
         {
             Console.SetCursorPosition(RenderConsts.Info.Item1, RenderConsts.Info.Item2);
-            Console.Write(new string(' ', 34));
+            Console.Write(new string(' ', Console.WindowWidth - RenderConsts.Info.Item1));
 
             Console.SetCursorPosition(RenderConsts.Info.Item1, RenderConsts.Info.Item2);
             Console.Write("You are standing on: ");
@@ -415,7 +421,7 @@ public class Render
         var _gameMap = _state?.Map;
         if (_gameMap?.Enemies == null) return;
 
-        int myId = _state.Hero != null ? _state.Hero.Id : -1; 
+        int myId = _state?.Hero != null ? _state.Hero.Id : -1; 
         
         lock (ConsoleLock)
         {
@@ -429,7 +435,7 @@ public class Render
                     {
                         Console.SetCursorPosition(j, i);
                         
-                        if (_state.Hero != null)
+                        if (_state?.Hero != null)
                         {
                             if (_state.Hero.Pos.Y != i || _state.Hero.Pos.X != j) 
                                 Console.Write(_gameMap.Enemies[i][j]!.Symbol);

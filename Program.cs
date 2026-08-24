@@ -43,13 +43,13 @@ class Program
             Console.WriteLine("2. Klient");
             Console.Write("Twój wybór (1/2): ");
             
-            string choice = Console.ReadLine()?.Trim();
+            string? choice = Console.ReadLine()?.Trim();
 
             if (choice == "1")
             {
                 mode = "--server";
                 Console.Write($"Podaj port (wciśnij Enter dla domyślnego {defaultPort}): ");
-                string portInput = Console.ReadLine()?.Trim();
+                string? portInput = Console.ReadLine()?.Trim();
                 if (!string.IsNullOrEmpty(portInput))
                     targetAddress = portInput;
             }
@@ -57,7 +57,7 @@ class Program
             {
                 mode = "--client";
                 Console.Write($"Podaj adres IP:PORT (wciśnij Enter dla domyślnego {defaultIp}:{defaultPort}): ");
-                string ipInput = Console.ReadLine()?.Trim();
+                string? ipInput = Console.ReadLine()?.Trim();
                 if (!string.IsNullOrEmpty(ipInput))
                     targetAddress = ipInput;
             }
@@ -77,7 +77,7 @@ class Program
                 string passArguments = $"--client {targetAddress} --detached";
                 
                 // Pobieramy ścieżkę do obecnie uruchomionego pliku .exe, zamiast polegać na 'dotnet run'
-                string currentExecutable = Environment.ProcessPath;
+                string? currentExecutable = Environment.ProcessPath;
 
                 var startInfo = new ProcessStartInfo
                 {

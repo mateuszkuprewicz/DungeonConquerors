@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
-using ConsoleApp1.Logger;
 using ConsoleApp1.Shared.DTO.ServerAnswers.GameChangedBroadcast;
+using ConsoleApp1.Shared.Logger;
 using ConsoleApp1.View;
 
 namespace ConsoleApp1.NetworkController;

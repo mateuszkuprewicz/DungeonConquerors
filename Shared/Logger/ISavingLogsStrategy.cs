@@ -13,6 +13,7 @@ public class SavingLogs : ISavingLogsStrategy
 
     public SavingLogs(string savePath, string heroName)
     {
+        Directory.CreateDirectory(savePath);
         string fileName = $"{heroName}_{DateTime.Now:yyyy-MM-dd_HH-mm-ss}.txt";
         SavePath = Path.Combine(savePath, fileName);
         File.Create(SavePath).Close();

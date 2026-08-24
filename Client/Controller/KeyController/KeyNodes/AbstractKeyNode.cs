@@ -6,9 +6,8 @@ namespace ConsoleApp1.ChainOfKeyOperations;
 
 public abstract class AbstractKeyNode
 {   
-    protected AbstractKeyNode NextKeyNode;
+    protected AbstractKeyNode NextKeyNode = null!;
     
-
     public void SetNextHandler(AbstractKeyNode next)
     {
         NextKeyNode =  next;

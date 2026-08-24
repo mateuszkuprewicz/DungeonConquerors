@@ -27,12 +27,14 @@ public class PickDropNode : AbstractKeyNode
         else if (keyInfo == KeyConsts.DropItem.key)
         {
             ClientDrop drop = new ClientDrop();
+            if(_state.Hero == null)
+                throw new NullReferenceException("Hero is null");
             drop.ItemNumber = _state.Hero.Equipment.EquipmentPointer; 
             await SendMessageAsync(_client, ClientRequestsTypes.ClientDrop, drop);
         }
         else
         {
-            NextKeyNode.HandleKey(keyInfo);
+            await NextKeyNode.HandleKey(keyInfo);
         }
     }
 }

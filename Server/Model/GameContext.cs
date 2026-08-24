@@ -1,4 +1,5 @@
-﻿using ConsoleApp1.SoundPropagation.SoundMediation;
+﻿using ConsoleApp1.Server.Model.SoundPropagation.SoundMediation;
+using ConsoleApp1.SoundPropagation.SoundMediation;
 
 namespace ConsoleApp1.Server.Model;
 

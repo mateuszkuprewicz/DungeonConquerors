@@ -6,7 +6,7 @@ public class ShallowAnotherHero
 {
     public int ID { get; set; }
     public char Name { get; init; }
-    public Position Pos { get; set; }
+    public Position Pos { get; set; } = null!;
 
     public ShallowAnotherHero(int id, (int X, int Y) position)
     {

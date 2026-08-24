@@ -1,7 +1,8 @@
 ﻿using System.Text.Json;
 using ConsoleApp1.DTO.ClientRequests;
 using ConsoleApp1.Server.Controller.Command;
-using ConsoleApp1.Server.Controller.ModelCommand.CombatCommands;
+using ConsoleApp1.Server.Controller.GameCommand.CombatCommands;
+using ConsoleApp1.Server.Controller.GameCommand.ExplorationCommands;
 using ConsoleApp1.Server.Model;
 using ConsoleApp1.SoundPropagation.SoundMediation;
 
@@ -32,6 +33,8 @@ public class ModelCommandFactory
             case ClientRequestsTypes.ClientMove:
             {
                 var move = JsonSerializer.Deserialize<ClientMove>(text);
+                if(move == null)
+                    throw new NullReferenceException();
                 return new MoveHeroCommand(id, move.Direction, _gameContext);
             }
             case ClientRequestsTypes.ClientPickUp:
@@ -41,14 +44,14 @@ public class ModelCommandFactory
             case ClientRequestsTypes.ClientDrop:
             {
                 int equipmentPointer = JsonSerializer.Deserialize<ClientDrop>(text) != null
-                    ? JsonSerializer.Deserialize<ClientDrop>(text).ItemNumber
+                    ? JsonSerializer.Deserialize<ClientDrop>(text)!.ItemNumber
                     : 0;
                 return new DropCommand(id, _gameContext, equipmentPointer);
             }
             case ClientRequestsTypes.ClientEquip:
             {
                 int equipmentPointer = JsonSerializer.Deserialize<ClientEquip>(text) != null
-                    ? JsonSerializer.Deserialize<ClientEquip>(text).ItemNumber
+                    ? JsonSerializer.Deserialize<ClientEquip>(text)!.ItemNumber
                     : 0;
                 return new EquipCommand(id, _gameContext, equipmentPointer);
             }
@@ -59,7 +62,7 @@ public class ModelCommandFactory
             case ClientRequestsTypes.ClientHit:
             {
                 HitType? hitType = JsonSerializer.Deserialize<ClientHit>(text) != null
-                    ? JsonSerializer.Deserialize<ClientHit>(text).Type
+                    ? JsonSerializer.Deserialize<ClientHit>(text)!.Type
                     : null;
                 return new HitCommand(id, _gameContext, hitType);
             }

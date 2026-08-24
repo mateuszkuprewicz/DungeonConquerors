@@ -4,7 +4,6 @@ using System.Text;
 using ConsoleApp1.Client.NetworkInfrastructure;
 using ConsoleApp1.NetworkController;
 using ConsoleApp1.KeyController;
-using ConsoleApp1.Logger;
 using ConsoleApp1.Shared.ShallowModel;
 using ConsoleApp1.View;
 
@@ -12,8 +11,8 @@ namespace ConsoleApp1.Client
 {
     class Program
     {
-        private string ServerIp;
-        private int ServerPort = 8080;
+        private string? _serverIp;
+        private int _serverPort = 8080;
 
         public async Task Run(string ip, int port)
         {
@@ -22,21 +21,22 @@ namespace ConsoleApp1.Client
             LogRenderer logRenderer = new LogRenderer(Render.ConsoleLock);
             DeserialisingDtoFactory deserialisingDtoFactory = new DeserialisingDtoFactory(gameState, render, logRenderer);
             
-            ServerIp = ip;
-            ServerPort = port;
+            _serverIp = ip;
+            _serverPort = port;
             
-            Console.Title = "Dungeon Crawler Client";
+            Console.Title = "Dungeon Conquerer Client";
             Console.WriteLine("--- Łączenie z serwerem ---");
-
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+            
             try
             {
                 using var client = new TcpClient();
-                await client.ConnectAsync(ServerIp, ServerPort);
+                await client.ConnectAsync(_serverIp, _serverPort);
                 KeyController.KeyController keyController = new KeyController.KeyController(client, render, logRenderer, gameState);
                 NetworkReader networkReader = new NetworkReader(client, deserialisingDtoFactory);
                 List<Task> tasks = new List<Task>();
                 tasks.Add(networkReader.ReadLoop());
-                tasks.Add(keyController.Run());
+                tasks.Add(Task.Factory.StartNew(() => keyController.Run(), TaskCreationOptions.LongRunning));
                 await Task.WhenAll(tasks);
             }
             catch (Exception ex)

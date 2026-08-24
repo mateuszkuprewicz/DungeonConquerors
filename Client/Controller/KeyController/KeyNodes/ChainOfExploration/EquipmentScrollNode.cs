@@ -1,7 +1,6 @@
-﻿using ConsoleApp1.Shared.ShallowModel;
-using ConsoleApp1.View;
+﻿using ConsoleApp1.ChainOfKeyOperations;
 
-namespace ConsoleApp1.ChainOfKeyOperations;
+namespace ConsoleApp1.Client.Controller.KeyController.KeyNodes.ChainOfExploration;
 
 public class EquipmentScrollNode : AbstractKeyNode
 {
@@ -20,8 +19,7 @@ public class EquipmentScrollNode : AbstractKeyNode
         
         if (equipment?.EquipmentList == null || equipment.EquipmentList.Count == 0)
         {
-            if (NextKeyNode != null)
-                await NextKeyNode.HandleKey(keyInfo);
+            await NextKeyNode.HandleKey(keyInfo);
             return;
         }
 
@@ -40,8 +38,7 @@ public class EquipmentScrollNode : AbstractKeyNode
         }
         else
         {
-            if (NextKeyNode != null)
-                await NextKeyNode.HandleKey(keyInfo);
+            await NextKeyNode.HandleKey(keyInfo);
         }
     }
 }

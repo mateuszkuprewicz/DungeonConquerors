@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using ConsoleApp1.Server.Model.Hero;
 using ConsoleApp1.Shared;
 using ConsoleApp1.Shared.ShallowModel;
 
@@ -107,8 +108,6 @@ namespace ConsoleApp1
         
         private static ShallowHero ConvertToShallowHero(Hero serverHero)
         {
-            if (serverHero == null) return null;
-
             var shallowHero = new ShallowHero(serverHero.Id, serverHero.Position);
 
             if (!string.IsNullOrEmpty(serverHero.HeroName))

@@ -6,10 +6,10 @@ public class ShallowHero
 {
     public int Id { get; set; }
     public char Name { get; set; }
-    public Position Pos { get; set; }
-    public ShallowEquipment Equipment { get; set; }
-    public ShallowHeroHands Hands { get; set; }
-    public ShallowHeroStats Stats { get; set; }
+    public Position Pos { get; set; } = null!;
+    public ShallowEquipment Equipment { get; set; } = null!;
+    public ShallowHeroHands Hands { get; set; } = null!;
+    public ShallowHeroStats Stats { get; set; } = null!;
 
     public ShallowHero(int Id, (int X, int Y) position)
     {
@@ -27,7 +27,7 @@ public class ShallowHero
 
 public class ShallowEquipment
 {
-    public List<ShallowItem> EquipmentList { get; set; }
+    public List<ShallowItem> EquipmentList { get; set; } = null!;
     public int EquipmentPointer = 0;
     public int Coins { get; set; }
     public int Gold { get; set; }

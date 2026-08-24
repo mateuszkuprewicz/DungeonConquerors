@@ -1,11 +1,11 @@
 ﻿using ConsoleApp1.DTO.ClientRequests;
 using ConsoleApp1.GameState;
 using ConsoleApp1.Items.Weapon;
-using ConsoleApp1.SoundPropagation.SoundMediation;
 using ConsoleApp1.Shared;
 using ConsoleApp1.Shared.ShallowModel;
+using ConsoleApp1.SoundPropagation.SoundMediation;
 
-namespace ConsoleApp1
+namespace ConsoleApp1.Server.Model.Hero
 {
     public class Hero
     {
@@ -18,7 +18,7 @@ namespace ConsoleApp1
         
         public ActionStateContext HeroStateContext { get; private set; }
 
-        private ISoundPublisher _soundPublisher;
+        private readonly ISoundPublisher _soundPublisher;
         
         public bool Move(Direction direction, GameMap gameMap)
         {
@@ -55,9 +55,10 @@ namespace ConsoleApp1
             if (gameMap.heroes[position.Y, position.X] != null) return false;
             return true;
         }
-        public Hero(int Id, ISoundPublisher soundPublisher)
+        public Hero(int id, ISoundPublisher soundPublisher)
         {
-            this.Id = Id;
+            Id = id;
+            HeroName = $"{id}";
             Stats = new HeroStats();
             _soundPublisher = soundPublisher;
             Equipment = new HerosEquipment(this, _soundPublisher);
@@ -154,11 +155,13 @@ namespace ConsoleApp1
         public List<Item> EquipmentList { get; private set; }
         public (int completion, Item? item) PickItem((int X, int Y) position, GameMap gameMap)
         {
-            if (gameMap.map[position.Y, position.X].Count() == 0)
+            if (gameMap.map[position.Y, position.X] == null)
+                return (0, null);
+            if (gameMap.map[position.Y, position.X]!.Count() == 0)
                 return (0, null);
             if(EquipmentList.Count >= ModelConsts.MaxEquipment)
                 return (-1, null);
-            var item = gameMap.map[position.Y, position.X].Pop();
+            var item = gameMap.map[position.Y, position.X]!.Pop();
             item.OnPickup(this);
             if(item.SoundRange > 0)
                 _soundPublisher.Notify(hero.Position, item.SoundRange);
@@ -166,6 +169,8 @@ namespace ConsoleApp1
         }
         public bool DropItem((int X, int Y) position, GameMap gameMap, int equipmentPointer)
         {
+            if (gameMap.map[position.Y, position.X] == null)
+                return false;
             if (equipmentPointer < 0 || equipmentPointer >= EquipmentList.Count)
             {
                 equipmentPointer = 0;
@@ -173,9 +178,7 @@ namespace ConsoleApp1
             }
             var item = EquipmentList[equipmentPointer];
             EquipmentList.RemoveAt(equipmentPointer);
-            gameMap.map[position.Y, position.X].Push(item);
-            if(equipmentPointer > 0)
-                equipmentPointer--;
+            gameMap.map[position.Y, position.X]!.Push(item);
             return true;
         }
         public HerosEquipment(Hero hero, ISoundPublisher soundPublisher)
@@ -216,6 +219,8 @@ namespace ConsoleApp1
         }
         public bool UnequipWeapon(Hero hero, GameMap map)
         {
+            if(map.map[hero.Position.Y, hero.Position.X] == null)
+                return false;
             AbstractWeapon? item = RightHand ?? LeftHand;
             if(item == null)
                 return false;
@@ -223,7 +228,7 @@ namespace ConsoleApp1
             {
                 if(hero.Equipment.EquipmentList.Count >= ModelConsts.MaxEquipment)
                 {
-                    map.map[hero.Position.Y, hero.Position.X].Push(item);
+                    map.map[hero.Position.Y, hero.Position.X]!.Push(item);
                 }
                 else
                 {

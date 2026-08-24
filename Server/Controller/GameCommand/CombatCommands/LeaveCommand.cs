@@ -1,27 +1,26 @@
 ﻿using System.Collections.Concurrent;
 using ConsoleApp1.DTO.ClientRequests;
-using ConsoleApp1.Items.Weapon;
 using ConsoleApp1.Server.Controller.Command;
-using ConsoleApp1.Server.Controller.Command.CombatCommands;
 using ConsoleApp1.Server.Model;
+using ConsoleApp1.Server.Model.Hero;
 using ConsoleApp1.Server.View.ViewCommand;
 using ConsoleApp1.Shared;
 using ConsoleApp1.Shared.DTO.ServerAnswers.GameChangedBroadcast;
 using ConsoleApp1.Shared.ShallowModel;
 
-namespace ConsoleApp1.Server.Controller.ModelCommand.CombatCommands;
+namespace ConsoleApp1.Server.Controller.GameCommand.CombatCommands;
 
 public class LeaveCommand : AbstractCombatCommand, IModelCommand
 {
     public LeaveCommand(int id, GameContext gameContext)
     {
         Id = id;
-        _gameContext = gameContext;
+        GameContext = gameContext;
     }
 
     public void Execute(BlockingCollection<IViewCommand> viewCommands)
     {
-        var map = _gameContext.Map;
+        var map = GameContext.Map;
 
         Hero? hero = null;
         Enemy? enemy = null;

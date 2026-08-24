@@ -3,6 +3,7 @@ using System.Windows.Input;
 using ConsoleApp1.GameState;
 using ConsoleApp1.Server.ClientStates;
 using ConsoleApp1.Server.Model;
+using ConsoleApp1.Server.Model.Hero;
 using ConsoleApp1.Server.View.ViewCommand;
 using ConsoleApp1.Shared;
 using ConsoleApp1.Shared.DTO.ServerAnswers.GameChangedBroadcast;

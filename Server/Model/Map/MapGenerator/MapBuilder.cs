@@ -118,7 +118,7 @@ public class MapBuilder
             {
                 if (existingFieldsCount == itemField)
                 {
-                    Map.map[i,j].Push(items[item_index]);
+                    Map.map[i,j]!.Push(items[item_index]);
                     leave = true;
                     break;
                 }

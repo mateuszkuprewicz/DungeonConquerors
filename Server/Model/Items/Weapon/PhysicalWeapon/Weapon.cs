@@ -1,4 +1,5 @@
-﻿using ConsoleApp1.SoundPropagation;
+﻿using ConsoleApp1.Server.Model.Hero;
+using ConsoleApp1.SoundPropagation;
 
 namespace ConsoleApp1.Items.Weapon;
 using ConsoleApp1.FightLoop.Visitor.CalculateBonusDamageVisitor;

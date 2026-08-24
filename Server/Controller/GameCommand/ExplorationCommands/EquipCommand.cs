@@ -1,11 +1,12 @@
 ﻿using System.Collections.Concurrent;
+using ConsoleApp1.Server.Controller.Command;
 using ConsoleApp1.Server.Model;
 using ConsoleApp1.Server.View.ViewCommand;
 using ConsoleApp1.Shared;
 using ConsoleApp1.Shared.DTO.ServerAnswers.GameChangedBroadcast;
 using ConsoleApp1.Shared.ShallowModel;
 
-namespace ConsoleApp1.Server.Controller.Command;
+namespace ConsoleApp1.Server.Controller.GameCommand.ExplorationCommands;
 
 public class EquipCommand : AbstractExplorationCommand, IModelCommand
 {
@@ -14,19 +15,19 @@ public class EquipCommand : AbstractExplorationCommand, IModelCommand
     public EquipCommand(int id, GameContext gameContext, int itemNumber)
     {
         Id = id;
-        _gameContext = gameContext;
+        GameContext = gameContext;
         _itemNumber = itemNumber;
     }
 
     public void Execute(BlockingCollection<IViewCommand> viewCommands)
     {
-        if (_gameContext.Map == null)
+        if (GameContext.Map == null)
         {
             Console.WriteLine("[KRYTYCZNY BŁĄD] Obiekt _map w EquipCommand jest NULLEM! Sprawdź konstruktor i fabrykę.");
             return;
         }
         
-        var map = _gameContext.Map;
+        var map = GameContext.Map;
 
         for (int i = 0; i < ModelConsts.MapHeight; i++)
         {
@@ -36,7 +37,7 @@ public class EquipCommand : AbstractExplorationCommand, IModelCommand
                 {
                     var hero = map.heroes[i, j];
                     
-                    var result = hero.Hands.EquipWeapon(hero, _itemNumber);
+                    var result = hero!.Hands.EquipWeapon(hero, _itemNumber);
                     
                     if (result.completion)
                     {

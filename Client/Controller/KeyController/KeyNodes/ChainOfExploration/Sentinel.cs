@@ -6,7 +6,7 @@ public class Sentinel : AbstractKeyNode
 
     public override Task HandleKey(ConsoleKey keyInfo)
     {
-        Render.RenderAnnouncement("Key not recognized");
+        _ = Render.RenderAnnouncement("Key not recognized");
         return Task.CompletedTask;
     }
 }

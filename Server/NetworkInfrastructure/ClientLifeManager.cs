@@ -71,7 +71,7 @@ public class ClientLifeManager
             ClientReader cr = new ClientReader(id, client, _clientsQueuer);
             await cr.HandleCLient(token);
         }
-        catch (IOException e)
+        catch (IOException)
         {
             Console.Error.WriteLine($"The client {id} suddenly exited.");
         }

@@ -1,21 +1,19 @@
-﻿using System;
-using System.Collections.Concurrent;
-using System.Collections.Generic;
+﻿using System.Collections.Concurrent;
+using ConsoleApp1.Server.Controller.Command;
 using ConsoleApp1.Server.Model;
 using ConsoleApp1.Server.View.ViewCommand;
 using ConsoleApp1.Shared;
-using ConsoleApp1.Shared.ClientServerCommunication.ServerRequests;
 using ConsoleApp1.Shared.DTO.ServerAnswers.GameChangedBroadcast;
 using ConsoleApp1.Shared.ShallowModel;
 
-namespace ConsoleApp1.Server.Controller.Command;
+namespace ConsoleApp1.Server.Controller.GameCommand.ExplorationCommands;
 
 public class PickUpCommand : AbstractExplorationCommand, IModelCommand
 {
     public PickUpCommand(int id, GameContext gameContext)
     {
         Id = id;
-        _gameContext = gameContext;
+        GameContext = gameContext;
     }
 
     public void Execute(BlockingCollection<IViewCommand> viewCommands)
@@ -27,24 +25,24 @@ public class PickUpCommand : AbstractExplorationCommand, IModelCommand
             viewCommands.Add(new SendLogCommand(ServerConsts.BroadcastId, temp));
         };
 
-        _gameContext.SoundManager.OnSoundLogGenerated += soundLogHandler;
+        GameContext.SoundManager.OnSoundLogGenerated += soundLogHandler;
 
         try
         {
-            if (_gameContext.Map == null) return;
+            if (GameContext.Map == null) return;
             
-            var map = _gameContext.Map;
+            var map = GameContext.Map;
 
             for (int i = 0; i < ModelConsts.MapHeight; i++)
             {
                 for (int j = 0; j < ModelConsts.MapWidth; j++)
                 {
-                    if (map.heroes[i, j] != null && map.heroes[i, j].Id == Id)
+                    if (map.heroes[i, j] != null && map.heroes[i, j]!.Id == Id)
                     {
                         var hero = map.heroes[i, j];
                         
-                        (int compl, Item? item) = hero.Equipment.PickItem((j, i), map);
-                        if (compl == 1)
+                        (int compl, Item? item) = hero!.Equipment.PickItem((j, i), map);
+                        if (compl == 1 && item != null)
                         {
                             Console.Error.WriteLine($"Player {hero.Id} picked up {item.Name}");
                             
@@ -79,7 +77,7 @@ public class PickUpCommand : AbstractExplorationCommand, IModelCommand
         }
         finally
         {
-            _gameContext.SoundManager.OnSoundLogGenerated -= soundLogHandler;
+            GameContext.SoundManager.OnSoundLogGenerated -= soundLogHandler;
         }
     }  
 }

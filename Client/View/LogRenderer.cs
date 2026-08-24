@@ -1,8 +1,10 @@
-﻿using ConsoleApp1.Client.View;
-using ConsoleApp1.Logger;
+﻿using System.Diagnostics.CodeAnalysis;
+using ConsoleApp1.Client.View;
+using ConsoleApp1.Shared.Logger;
 
 namespace ConsoleApp1.View;
 
+[SuppressMessage("Interoperability", "CA1416:Walidacja zgodności z platformą")]
 public class LogRenderer
 {
     private static readonly (int, int) LogsTableStart = (78, 10); 
@@ -37,7 +39,7 @@ public class LogRenderer
             if (maxWidth <= 0) return;
 
             Console.SetCursorPosition(LogsTableStart.Item1, LogsTableStart.Item2);
-            Console.Write("=== OSTATNIE ZDARZENIA ===".PadRight(maxWidth));
+            Console.Write("=== LAST EVENTS ===".PadRight(maxWidth));
             Console.ResetColor();
 
             int count = Math.Min(linesToPrint.Count, MaxVisibleLogLines - 1);
@@ -70,7 +72,7 @@ public class LogRenderer
                 Console.BufferHeight = allLogs.Count + h;
             
             Console.Clear();
-            Console.Write("=== WSZYSTKIE ZDARZENIA ===");
+            Console.Write("=== ALL EVENTS ===");
             
             foreach (var log in allLogs)
             {

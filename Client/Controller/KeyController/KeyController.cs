@@ -1,5 +1,6 @@
 ﻿using System.Net.Sockets;
 using ConsoleApp1.ChainOfKeyOperations;
+using ConsoleApp1.Client.Controller.KeyController.KeyNodes.ChainOfExploration;
 using ConsoleApp1.Client.Controller.KeyController.KeyNodes.ChainOfFight.ChainOfKeyOperations;
 using ConsoleApp1.View;
 
@@ -31,11 +32,11 @@ public class KeyController
         leaveNode.SetNextHandler(sentinel);
     }
 
-    public async Task Run()
+    public void Run()
     {
         while (true)
         {
-            var keyInfo = Console.ReadKey(intercept: true).Key; 
+            var keyInfo = Console.ReadKey(intercept: true).Key;
             HandleKey(keyInfo);
         }
     }

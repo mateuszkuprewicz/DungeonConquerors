@@ -19,17 +19,17 @@ public class MapDeltaHandler : IMessageHandler
         _render = render;
         if (serialisedObject == null) throw new Exception("serialisedObject is null");
         var options = new JsonSerializerOptions { IncludeFields = true };
-        _deltaUpdateMessage = JsonSerializer.Deserialize<DeltaUpdateMessage>(serialisedObject, options);
+        _deltaUpdateMessage = JsonSerializer.Deserialize<DeltaUpdateMessage>(serialisedObject, options) ?? throw new InvalidOperationException();
     }
     
     public void Handle()
     {
-        bool menuNeedsUpdate = false;
-
         if (_deltaUpdateMessage.Deltas.Count > 0)
         {
             foreach (var delta in _deltaUpdateMessage.Deltas)
             {
+                if (_state.Map == null || _state.Map.Heroes == null)
+                    throw new NullReferenceException();
                 _state.Map.Map[delta.Y][delta.X] = delta.Item;
                 _state.Map.Enemies[delta.Y][delta.X] = delta.Enemy;
                 

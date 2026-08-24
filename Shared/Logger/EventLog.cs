@@ -1,42 +1,45 @@
-﻿using ConsoleApp1.Shared.Logger;
+﻿using System.Globalization;
 
-namespace ConsoleApp1.Logger;
+namespace ConsoleApp1.Shared.Logger;
 
 public class EventLog
 {
     private EventLog(){}
-    private static EventLog? eventLog;
-    private string HeroName;
-    private ISavingLogsStrategy SavingLogsStrategy { get; set; }
+    private static EventLog? _eventLog;
+    private ISavingLogsStrategy? SavingLogsStrategy { get; set; }
     
     public static EventLog GetEventLog()
     {
-        if (eventLog == null)
-            eventLog = new EventLog();
-        return eventLog;
+        if (_eventLog == null)
+            _eventLog = new EventLog();
+        return _eventLog;
     }
 
-    public void Initialise(string heroName, ISavingLogsStrategy savingLogsStrategy)
+    public void Initialise(ISavingLogsStrategy savingLogsStrategy)
     {
-        HeroName = heroName;
         SavingLogsStrategy = savingLogsStrategy;
     }
     
     public List<string> GetAllLogs()
     {
+        if (SavingLogsStrategy == null)
+            return new List<string>{"Saving Logs Strategy not intialised"};
         return SavingLogsStrategy.Load().Reverse().ToList();
     }
     
     //with logType argument saves a specified log and prints logs
     //with no arguments only print logs
-    public void Log(string context = null)
+    public void Log(string context)
     {
-            string message = context;
-            SavingLogsStrategy.Save($"{DateTime.Now.ToString()} : {message}");
+        if (SavingLogsStrategy == null) return;
+        string message = context;
+        SavingLogsStrategy.Save($"{DateTime.Now.ToString(CultureInfo.CurrentCulture)} : {message}");
      }
     
     public string GetSavePath()
     {
+        if (SavingLogsStrategy == null) 
+            throw new NullReferenceException("Saving Logs Strategy not intialised");
         return SavingLogsStrategy.SavePath;
     }
 }

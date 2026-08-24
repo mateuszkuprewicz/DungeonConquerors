@@ -1,6 +1,7 @@
 ﻿using System.Runtime.CompilerServices;
 using ConsoleApp1.FightLoop.Visitor.CalculateBonusDamageVisitor;
 using ConsoleApp1.Items.Weapon;
+using ConsoleApp1.Server.Model.Hero;
 
 namespace ConsoleApp1;
 

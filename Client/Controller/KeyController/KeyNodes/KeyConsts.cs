@@ -2,8 +2,8 @@
 
 public static class KeyConsts
 {
-    public static readonly (ConsoleKey key, char letter) ScrollUp = (ConsoleKey.UpArrow, ' ');
-    public static readonly (ConsoleKey key, char letter) ScrollDown = (ConsoleKey.DownArrow, ' ');
+    public static readonly (ConsoleKey key, char letter) ScrollUp = (ConsoleKey.UpArrow, '↑');
+    public static readonly (ConsoleKey key, char letter) ScrollDown = (ConsoleKey.DownArrow, '↓');
     public static readonly (ConsoleKey key, char letter) LogView = (ConsoleKey.J, 'J');
     public static readonly (ConsoleKey key, char letter) MoveUp = (ConsoleKey.W, 'W');
     public static readonly (ConsoleKey key, char letter) MoveDown = (ConsoleKey.S, 'S');

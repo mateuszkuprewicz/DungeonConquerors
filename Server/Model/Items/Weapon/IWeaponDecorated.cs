@@ -1,4 +1,6 @@
-﻿namespace ConsoleApp1.Items.Weapon;
+﻿using ConsoleApp1.Server.Model.Hero;
+
+namespace ConsoleApp1.Items.Weapon;
 using ConsoleApp1.FightLoop.Visitor.CalculateBonusDamageVisitor;
 public interface IWeaponDecorated
 {

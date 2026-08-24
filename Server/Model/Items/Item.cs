@@ -1,4 +1,5 @@
 ﻿
+using ConsoleApp1.Server.Model.Hero;
 using ConsoleApp1.SoundPropagation;
 
 namespace ConsoleApp1

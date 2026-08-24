@@ -1,5 +1,4 @@
-﻿using ConsoleApp1.Logger;
-using ConsoleApp1.MovingAI;
+﻿using ConsoleApp1.MovingAI;
 using ConsoleApp1.SoundPropagation;
 using ConsoleApp1.SoundPropagation.SoundMediation;
 
@@ -41,7 +40,7 @@ public class Enemy : IMovingEnemy, ISoundHearer
         return Position;
     }
 
-    public string Hear(NoiseEvent sound)
+    public string? Hear(NoiseEvent sound)
     {
         if (!sound.HasReached(this.Position)) return null;
         

@@ -1,14 +1,15 @@
 ﻿using System.Collections.Concurrent;
 using ConsoleApp1.DTO.ClientRequests;
 using ConsoleApp1.FightLoop.Visitor.AttackTypesVisitor;
-using ConsoleApp1.Server.Controller.Command.CombatCommands;
+using ConsoleApp1.Server.Controller.Command;
 using ConsoleApp1.Server.Model;
+using ConsoleApp1.Server.Model.Hero;
 using ConsoleApp1.Server.View.ViewCommand;
 using ConsoleApp1.Shared;
 using ConsoleApp1.Shared.DTO.ServerAnswers.GameChangedBroadcast;
 using ConsoleApp1.Shared.ShallowModel;
 
-namespace ConsoleApp1.Server.Controller.Command;
+namespace ConsoleApp1.Server.Controller.GameCommand.CombatCommands;
 
 public class HitCommand : AbstractCombatCommand, IModelCommand
 {
@@ -16,13 +17,13 @@ public class HitCommand : AbstractCombatCommand, IModelCommand
     public HitCommand(int id, GameContext gameContext, HitType? hitType)
     {
         Id = id;
-        _gameContext = gameContext;
+        GameContext = gameContext;
         _hitType = hitType;
     }
 
     public void Execute(BlockingCollection<IViewCommand> viewCommands)
     {
-        var map = _gameContext.Map;
+        var map = GameContext.Map;
 
         Hero? hero = null;
         Enemy? enemy = null;
@@ -97,10 +98,10 @@ public class HitCommand : AbstractCombatCommand, IModelCommand
         {
             X = position.X,
             Y = position.Y,
-            Item = map.map[position.Y, position.X].Count > 0 && map.map[position.Y, position.X].Peek() != null ? new ShallowItem()
+            Item = map.map[position.Y, position.X] != null && map.map[position.Y, position.X]!.Count > 0 && map.map[position.Y, position.X]!.Peek() != null ? new ShallowItem()
             {
-                Name = map.map[position.Y, position.X].Peek().Name,
-                Symbol = map.map[position.Y, position.X].Peek().Symbol
+                Name = map.map[position.Y, position.X]!.Peek().Name,
+                Symbol = map.map[position.Y, position.X]!.Peek().Symbol
             } : null,
             Enemy = enemy != null ? new ShallowEnemy()
             {
@@ -127,9 +128,10 @@ public class HitCommand : AbstractCombatCommand, IModelCommand
         }
 
         if (left == right)
-            return isDamage
-                ? left.AcceptDamage(visitor, hero.Stats)
-                : left.AcceptDefense(visitor, hero.Stats);
+            if (left != null)
+                return isDamage
+                    ? left.AcceptDamage(visitor, hero.Stats)
+                    : left.AcceptDefense(visitor, hero.Stats);
 
         int total = 0;
         if (left != null)

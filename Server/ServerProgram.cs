@@ -3,6 +3,7 @@ using ConsoleApp1.Server.Controller.Command;
 using ConsoleApp1.Server.ClientStates;
 using ConsoleApp1.Server.Controller.NetworkController;
 using ConsoleApp1.Server.Model;
+using ConsoleApp1.Server.Model.SoundPropagation.SoundMediation;
 using ConsoleApp1.Server.View;
 using ConsoleApp1.Server.View.ViewCommand;
 using ConsoleApp1.Server.WorldAIController;
@@ -12,7 +13,6 @@ using ConsoleApp1.Shared.Logger;
 
 namespace ConsoleApp1.Server;
 
-using ConsoleApp1.Logger;
 using ConsoleApp1.Dungeon_Themes;
 using ConsoleApp1.SoundPropagation.SoundMediation;
 
@@ -27,7 +27,7 @@ public class ServerProgram
         string desktop = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
         ISavingLogsStrategy logSaver = new SavingLogs(logFilePath, heroName);
         EventLog eventLog = EventLog.GetEventLog();
-        eventLog.Initialise(heroName,  logSaver);
+        eventLog.Initialise(logSaver);
             
         //initializing dungeon map
         GameMap map = new GameMap();

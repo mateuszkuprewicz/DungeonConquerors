@@ -18,12 +18,12 @@ public class ClientRequestsQueue
 
     public void Initialise(int id, CancellationToken token)
     {
-        _modelCommands.Add(_modelCommandFactory.GetModelCommend(id, ClientRequestsTypes.ClientBirth), token);    
+        _modelCommands.Add(_modelCommandFactory.GetModelCommend(id, ClientRequestsTypes.ClientBirth) ?? throw new InvalidOperationException(), token);    
     }
 
     public void DeInitialise(int id, CancellationToken token)
     {
-        _modelCommands.Add(_modelCommandFactory.GetModelCommend(id, ClientRequestsTypes.ClientDeath), token);
+        _modelCommands.Add(_modelCommandFactory.GetModelCommend(id, ClientRequestsTypes.ClientDeath) ?? throw new InvalidOperationException(), token);
     }
 
     public void AddCommand(int id, string type, string SerialisedClientRequest, CancellationToken token)

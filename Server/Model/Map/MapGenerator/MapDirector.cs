@@ -38,7 +38,7 @@ public class MapDirector
             _builder.AddEnemy(_dungeonTheme.EnemyNames.ToArray());
         }
 
-        Render.RenderAnnouncement(_dungeonTheme.Message);
+        _ = Render.RenderAnnouncement(_dungeonTheme.Message);
 
     }
 
