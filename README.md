@@ -63,7 +63,7 @@ The core game logic and state reside entirely on the Server within the Server/Mo
 
 B. Network and Architecture
 
-The project guarantees deterministic execution via routing everything through specialized Thread-Safe queues and factories. The key observation wa the fact is that the state of the game is fully determined by the sequence of detailed atomic commands like: single move of the enemy to neighboring square, such single move of a Player, Players single hit, etc. The time interval between those actions doesn't affect the final state of the game. Hence the usage of TCP protocol. 
+The project guarantees deterministic execution via routing everything through specialized Thread-Safe queues and factories. The key observation was that the state of the game is fully determined by the sequence of detailed atomic commands like: single move of the enemy to neighboring square, such single move of a Player, Player's single hit, etc. The time interval between those actions doesn't affect the final state of the game. Hence the usage of TCP protocol. 
 
 1. Server Architecture
 
