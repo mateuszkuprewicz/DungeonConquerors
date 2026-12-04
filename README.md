@@ -1,4 +1,4 @@
-﻿This document provides a comprehensive overview of the system architecture, design patterns, and network communication flow for the multiplayer console game project I made during OOP and Design Patterns college course.
+!!!!﻿In progress!!!!
 
 Overview & Game Rules  
 The game is a multiplayer console RPG designed for up to 9 players exploring the dungeon simultaneously.  
